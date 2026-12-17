@@ -137,18 +137,6 @@ const getRegistrationStatus = async (req: Request, res: Response): Promise<Respo
 
 
 
-<<<<<<< HEAD
-const deleteMany = async (req: Request, res: Response): Promise<Response> => {
-    try {
-        const registration = await StudentClassModel.deleteMany();
-        return res.status(200).json({ message: "deleted SuccessFully", success: true })
-    } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "Something Went Wrong"
-        return res.status(500).json({ message: "deleted Failed", success: false })
-
-    }
-}
-=======
 // const deleteMany = async (req: Request, res: Response): Promise<Response> => {
 //     try {
 //         const registration = await StudentClassModel.deleteMany();
@@ -159,7 +147,6 @@ const deleteMany = async (req: Request, res: Response): Promise<Response> => {
 
 //     }
 // }
->>>>>>> master
 
 
 export {
@@ -169,9 +156,5 @@ export {
     // getAllOrganizations,
     // studentRegistration,
     getRegistrationStatus,
-<<<<<<< HEAD
-    deleteMany
-=======
     // deleteMany
->>>>>>> master
 }

@@ -215,11 +215,7 @@ const getTodaysClassAttendence = async (req: Request, res: Response): Promise<Re
         const currentDate = format(new Date(), 'yyyy-MM-dd')
         const classAttendence = await ClassAttendenceModel.findOne({ date: currentDate, classId })
             .populate('classId', 'className time')
-<<<<<<< HEAD
-            .lean()
-=======
             .lean();
->>>>>>> master
         // const classAttendence = await ClassAttendenceModel.find()
 
         return res.status(200).json({ message: "Todays Attendence Summary Fetched Success!!", success: true, result: classAttendence })

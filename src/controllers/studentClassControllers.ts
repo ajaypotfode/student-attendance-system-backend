@@ -1,19 +1,3 @@
-<<<<<<< HEAD
-import { Request, Response } from 'express'
-import StudentClassModel from '../models/studentClassModel'
-// import connectDatabse from '../utils/db'
-import SummaryModel from '../models/AttendenceSummaryModel'
-import { Types } from 'mongoose'
-import UserModel from '../models/userModel'
-import ClassModel from '../models/classModel'
-import { format } from 'date-fns'
-import ClassAttendenceModel from '../models/ClassAttendenceModel'
-// import { time } from 'console'
-// import StudentModel from '../models/studentClassModel'
-
-const addStudentClass = async (req: Request, res: Response): Promise<Response> => {
-    const { classId, studentsId } = req.body as { classId: string, studentsId: string[] }
-=======
 import { Request, Response } from 'express';
 import StudentClassModel from '../models/studentClassModel';
 // import connectDatabse from '../utils/db';
@@ -28,8 +12,6 @@ import ClassAttendenceModel from '../models/ClassAttendenceModel';
 
 const addStudentClass = async (req: Request, res: Response): Promise<Response> => {
     const { classId, studentsId } = req.body as { classId: string, studentsId: string[] }
-
->>>>>>> master
     // const role = req.user.role
 
     try {
@@ -141,20 +123,12 @@ const getAllClassStudents = async (req: Request, res: Response): Promise<Respons
 }
 
 
-
-
 // this is use to get Student Who do not have The Specific Class
 const getUnAssignedClassStudents = async (req: Request, res: Response): Promise<Response> => {
     // const { classId, search} = req.query as { classId: string, search: string }
-<<<<<<< HEAD
-    const classId = req.query.classId as String
-    const search = req.query.search as string || ""
-    const pageNum = parseInt(req.query.pageNum as string) || 1
-=======
     const classId = req.query.classId as String;
     const search = req.query.search as string || "";
     const pageNum = parseInt(req.query.pageNum as string) || 1;
->>>>>>> master
     const limit = 15;
     try {
 
@@ -293,9 +267,6 @@ const getStudentsAttendenceSummary = async (req: Request, res: Response): Promis
         }
 
         const summaryCount = summaryDoc.summary.length
-
-        // ****}
-
         const session = await SummaryModel.findOne(
             { studentId, classId },
             { summary: { $slice: [skip, limit] } } // this is use to get paginate data from array field

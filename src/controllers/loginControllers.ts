@@ -3,11 +3,8 @@ import UserModel from '../models/userModel'
 import { compare } from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { setToken } from '../utils/setToken'
-<<<<<<< HEAD
-=======
 import ClassAttendenceModel from '../models/ClassAttendenceModel'
 import { indianTime } from '../helpers/dateHelpers'
->>>>>>> master
 
 const loginUser = async (req: Request, res: Response): Promise<Response> => {
     try {
@@ -41,11 +38,7 @@ const loginUser = async (req: Request, res: Response): Promise<Response> => {
         },
             SECRETE_KEY,
             {
-<<<<<<< HEAD
-                expiresIn: '1d'
-=======
                 expiresIn: '4d'
->>>>>>> master
             })
 
         const result = user.toObject()
@@ -72,21 +65,13 @@ const getUserStatus = async (req: Request, res: Response): Promise<Response> => 
 const logOutUser = (req: Request, res: Response) => {
     res.clearCookie("attendencetoken", {
         httpOnly: true,
-<<<<<<< HEAD
-        secure:true,
-=======
         secure: true,
->>>>>>> master
         // sameSite: 'strict',
         sameSite: 'none',
         path: '/'
     })
     return res.status(200).json({ message: "User Log Out Successsfully!!", success: true })
 }
-
-<<<<<<< HEAD
-export { loginUser, logOutUser, getUserStatus }
-=======
 
 
 const getData = async (req: Request) => {
@@ -99,4 +84,3 @@ const getData = async (req: Request) => {
 
 
 export { loginUser, logOutUser, getUserStatus, getData }
->>>>>>> master
