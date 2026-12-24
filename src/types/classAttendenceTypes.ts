@@ -6,5 +6,7 @@ export interface ClassAttendence extends Document {
     totalStudents: number,
     attendence: number,
     absent: number,
-    isOpen: boolean
+    isOpen: boolean,
+    createdAt?:string;
+    updatedAt?:string
 }

@@ -11,15 +11,21 @@ export const reduceTowHours = (time: string, hour: number) => {
     return `${String(newhour).padStart(2, "0")}:${String(m).padStart(2, "0")}`
 }
 
+
+
+const TIME_ZONE = 'Asia/Kolkata'
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+
 export const indianTime = (utcDate: string) => {
     return new Date(utcDate).toLocaleTimeString("en-GB", {
-        timeZone: "Asia/Kolkata",
+        timeZone: TIME_ZONE,
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
     })
 }
-
 
 export const attendanceTimeWindow = (classTime: string) => {
     const now = new Date();
@@ -42,8 +48,15 @@ export const attendanceTimeWindow = (classTime: string) => {
 
 }
 
-const TIME_ZONE = 'Asia/Kolkata'
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export const qrGenerationTimeWindow = (registeredTime: string) => {
+    const registrationTime = new Date(registeredTime);
+    const now = new Date();
+
+    const diffInMinutes = (now.getTime() - registrationTime.getTime()) / (1000 * 60);
+
+    return diffInMinutes >= 0 && diffInMinutes <= 30;
+}
 
 
 // Any date -> "yyyy-MM-dd" in India time

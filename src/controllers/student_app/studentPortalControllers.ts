@@ -6,11 +6,12 @@ import StudentClassModel from '../../models/studentClassModel'
 import UserModel from '../../models/userModel'
 import {
     AttendanceStatus,
+    calculatePercentage,
     calculateStats,
     getStudentAttendanceRecords,
 } from '../../services/attendanceService'
 import { isValidObjectId, isValidDate, } from '../../helpers/paramsValidation';
-import { toDateString, getTodayDate, formatClassTime, formatDate, } from '../../helpers/dateHelpers';
+import { toDateString, getTodayDate, formatClassTime, formatDate, qrGenerationTimeWindow, } from '../../helpers/dateHelpers';
 import ClassAttendenceModel from '../../models/ClassAttendenceModel'
 // import { attendanceTimeWindow} from '../../helpers/dateHelpers'
 
@@ -361,7 +362,7 @@ const generateStudentQr = async (req: Request, res: Response): Promise<Response>
 
         const today = getTodayDate()
 
-        const classAttendanceInfo = await ClassAttendenceModel.findOne({ classId, date: today });
+        const classAttendanceInfo = await ClassAttendenceModel.findOne({ classId, date: today }).lean();
 
         if (!classAttendanceInfo) {
             return res.status(400).json({ success: false, message: "Qr Code Not Available Yet!" })
@@ -371,16 +372,23 @@ const generateStudentQr = async (req: Request, res: Response): Promise<Response>
             return res.status(400).json({ success: false, message: "class Closed For Today" })
         }
 
-        // const time = indianTime(classAttendanceInfo?.createdAt);
+        if (!qrGenerationTimeWindow(classAttendanceInfo.createdAt!)) {
+            return res.status(400).json({ success: false, message: "QR generation time has expired!" })
+        }
 
-        // if (!attendanceTimeWindow(time)) {
-        //     return res.status(400).json({ success: false, message: "Qr Code Not Available Yet!" })
-        // }
-
-        const enrolled = await StudentClassModel.exists({ studentId, classId })
+        const enrolled = await StudentClassModel.findOne({ studentId, classId })
+            .populate({
+                path: 'classId',
+                select: 'className time trainer',
+                populate: {
+                    path: 'trainer',
+                    select: 'userName'
+                }
+            }).lean();
         if (!enrolled) {
             return res.status(403).json({ success: false, message: "You are not enrolled in this class" })
         }
+
 
         // Signed token: the admin scanner sends it back and the server verifies the signature
         const qrData = jwt.sign(
@@ -389,15 +397,13 @@ const generateStudentQr = async (req: Request, res: Response): Promise<Response>
             { expiresIn: 10 * 60 }
         )
 
+
         return res.status(200).json({
             success: true,
             message: "QR generated successfully",
-            data: {
-                qrData,
-                studentId: String(studentId),
-                classId,
-                expiresIn: '1 hour'
-            }
+            qrtoken: qrData,
+            result: enrolled
+
         })
     } catch (error) {
         console.error("QR generation failed:", error)
